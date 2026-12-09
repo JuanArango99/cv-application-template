@@ -1,0 +1,92 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[margin=0.82in, top=0.7in, bottom=0.7in]{geometry}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue
+}
+
+% Custom font
+\usepackage[default]{lato}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+
+% Ensure machine readable
+\pdfgentounicode=1
+
+\begin{document}
+
+%----------HEADER (ATS-Safe Plain Text)----------%
+\begin{center}
+    \textbf{\LARGE \scshape Your Name} \\ \vspace{2pt}
+    \textbf{\large Your Target Role $\vert$ Degree or Specialization} \\ \vspace{3pt}
+    \small
+    City, Country \enspace $\vert$ \enspace
+    Work Authorization (if applicable) \enspace $\vert$ \enspace
+    +00~000~0000000
+    \\ \vspace{3pt}
+    \href{mailto:your.email@example.com}{\underline{your.email@example.com}} \quad $\vert$ \quad
+    \href{https://linkedin.com/in/yourhandle}{\underline{linkedin.com/in/yourhandle}} \quad $\vert$ \quad
+    \href{https://github.com/yourhandle}{\underline{github.com/yourhandle}}
+\end{center}
+
+\vspace{-1pt}
+\hrule
+\vspace{8pt}
+
+%----------RECIPIENT & DATE----------%
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{Hiring Team} & \textbf{Date:} \today \\
+    COMPANY_NAME & \\
+    <City, Country> & \\
+\end{tabular*}
+
+\vspace{6pt}
+
+%----------SUBJECT----------%
+\textbf{Subject: Application for <Position Title>}
+
+\vspace{4pt}
+
+%----------LETTER BODY----------%
+Dear Hiring Team,
+
+<Paragraph 1: Position applied for at COMPANY_NAME, current academic/work status, and recent relevant role.>
+
+<Paragraph 2: Concrete technical work and measurable outcomes.>
+
+<Paragraph 3: Relevant engineering, research, or domain alignment.>
+
+<Paragraph 4: Location, work authorization, languages, and attached documents.>
+
+Thank you for your time. I would be happy to discuss my background and the role in an interview.
+
+\vspace{8pt}
+Sincerely,
+
+\vspace{6pt}
+\textbf{Your Name}
+
+\end{document}

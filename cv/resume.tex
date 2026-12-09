@@ -1,0 +1,105 @@
+%-------------------------
+% Resume in Latex
+% Author : Audric Serador
+% Inspired by: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{fontawesome5}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue
+}
+
+% Custom font
+\usepackage[default]{lato}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+\setlength{\footskip}{5pt}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------%
+% Custom commands
+\begin{document}
+\input{custom-commands}
+
+%-------------------------------------------%
+%%%%%%  RESUME STARTS HERE  %%%%%
+
+%----------HEADING----------%
+\IfFileExists{heading.tex}{\input{heading}}{\input{sections/heading}}
+
+%-----------SUMMARY-----------%
+% Uses company-tailored summary.tex if present, otherwise default
+\IfFileExists{summary.tex}{\input{summary}}{\input{sections/summary}}
+
+%-----------SKILLS (Top of Page 1 for ATS & 6-Second Recruiter Scan)-----------%
+% Uses company-tailored skills.tex if present, otherwise default
+\IfFileExists{skills.tex}{\input{skills}}{\input{sections/skills}}
+
+%-----------MAIN BODY ORDER (Thesis/Research vs. Industry)-----------%
+% If layout_research.tex exists in the directory, places Education & Research Projects first
+\IfFileExists{layout_research.tex}{
+    % Research / Thesis Order:
+    \input{sections/education}
+    \IfFileExists{projects.tex}{\input{projects}}{\input{sections/projects}}
+    \IfFileExists{experience.tex}{\input{experience}}{\input{sections/experience}}
+}{
+    % Industry / Werkstudent Order:
+    \IfFileExists{experience.tex}{\input{experience}}{\input{sections/experience}}
+    \input{sections/education}
+    \IfFileExists{projects.tex}{\input{projects}}{\input{sections/projects}}
+}
+
+%-----------LANGUAGES-----------%
+\input{sections/languages}
+
+%-----------CERTIFICATES-----------%
+\input{sections/certificates}
+
+%-----------VOLUNTEERING-----------%
+\IfFileExists{volunteering.tex}{\input{volunteering}}{\input{sections/volunteering}}
+
+%-----------INTERESTS-----------%
+\IfFileExists{interests.tex}{\input{interests}}{}
+
+%-------------------------------------------%
+\end{document}

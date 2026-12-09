@@ -1,0 +1,71 @@
+{
+    "personal_info": {
+        "name": "<Your Full Name>",
+        "email": "<your.email@example.com>",
+        "phone": "<+00 000 0000000>",
+        "location": [
+            "<City, Country>"
+        ],
+        "linkedin": "linkedin.com/in/<yourhandle>",
+        "github": "github.com/<yourhandle>",
+        "visa_status": "<Work Authorization / Visa Status>",
+        "availability": "<Availability, e.g., Full-time / Part-time / Thesis>"
+    },
+    "career_goals": [
+        "<Target Role 1>",
+        "<Target Role 2>"
+    ],
+    "education": [
+        {
+            "degree": "<M.Sc. / B.Sc. Degree Name>",
+            "institution": "<University Name>",
+            "location": "<City, Country>",
+            "dates": "<Month Year - Month Year (Expected)>",
+            "focus": "<Focus Areas>",
+            "coursework": [
+                "<Course 1>",
+                "<Course 2>",
+                "<Course 3>"
+            ]
+        }
+    ],
+    "experience": [
+        {
+            "title": "<Job Title>",
+            "company": "<Company Name>",
+            "sector": "<Industry Sector>",
+            "location": "<City, Country>",
+            "dates": "<Month Year - Month Year>",
+            "responsibilities": [
+                "<Achievement or system built with tools and measurable outcome>",
+                "<Engineering, data, or evaluation improvement>"
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "name": "<Project Title>",
+            "tech_stack": ["<Tool 1>", "<Tool 2>", "<Tool 3>"],
+            "description": [
+                "<What you built, how you tested/evaluated it, and the result>"
+            ]
+        }
+    ],
+    "skills": {
+        "programming": ["<Language 1>", "<Language 2>"],
+        "frameworks": ["<Framework 1>", "<Framework 2>"],
+        "infrastructure": ["<Cloud / DevOps Tool 1>", "<Tool 2>"],
+        "databases": ["<Database 1>", "<Database 2>"]
+    },
+    "languages": [
+        {"language": "<Language 1>", "level": "<Native / C1 / B2>"},
+        {"language": "<Language 2>", "level": "<Level>"}
+    ],
+    "certifications": [
+        {
+            "name": "<Certification Name>",
+            "issuer": "<Issuing Organization>",
+            "date": "<MM.YYYY>"
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+# Ignore all personal company applications except the starter template
+companies/*
+!companies/_template/
+
+# Ignore personal profile data (keep the example schema tracked)
+instructions/master_profile_data.json
+
+# Ignore generated PDFs and build outputs
+*.pdf
+output/
+
+# Ignore LaTeX auxiliary and temporary files
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+texput.log
