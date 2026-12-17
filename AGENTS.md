@@ -46,7 +46,7 @@ When the user shares a job description, role title, or company name:
    - **Alternative:** Write `.tex` overrides directly (`heading.tex`, `summary.tex`, `skills.tex`, `experience.tex`, `projects.tex`, `volunteering.tex`, `education.tex`, or empty `layout_research.tex`) when custom LaTeX formatting is needed.
    - Keep `summary` to 2 to 4 sentences and never mention the target company name in the CV summary.
 5. Write `companies/<company>/cover_letter.tex` using the applicant's real header from `master_profile_data.json` and following the tone, structure, and anti-AI-tell rules in `instructions/cv_agent_instructions.md` (unless the user asked for CV only).
-6. **Mandatory `humanizer` pass (CV + Cover Letter):** Before compiling, run the `humanizer` skill (if available in your environment, otherwise apply all anti-AI-tell rules in `instructions/cv_agent_instructions.md`) on **both** the tailored CV prose (`summary`, `experience` bullets, `projects` descriptions) and `companies/<company>/cover_letter.tex`. Strip AI writing tells without changing any facts, dates, tools, or metrics.
+6. **Mandatory `humanizer` pass (CV + Cover Letter):** Before compiling, read and run the bundled `humanizer` skill (`.agents/skills/humanizer/SKILL.md`, also apply all anti-AI-tell rules in `instructions/cv_agent_instructions.md`) on **both** the tailored CV prose (`summary`, `experience` bullets, `projects` descriptions) and `companies/<company>/cover_letter.tex`. Strip AI writing tells without changing any facts, dates, tools, or metrics.
 7. Run `./build.sh <company>` to compile the PDFs and check page counts.
 8. Report the exact output PDF paths in `companies/<company>/output/` and page counts, and highlight any detail the user should double-check.
 
