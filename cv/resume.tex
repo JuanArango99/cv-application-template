@@ -79,21 +79,21 @@
 % If layout_research.tex exists in the directory, places Education & Research Projects first
 \IfFileExists{layout_research.tex}{
     % Research / Thesis Order:
-    \input{sections/education}
+    \IfFileExists{education.tex}{\input{education}}{\input{sections/education}}
     \IfFileExists{projects.tex}{\input{projects}}{\input{sections/projects}}
     \IfFileExists{experience.tex}{\input{experience}}{\input{sections/experience}}
 }{
-    % Industry / Werkstudent Order:
+    % Industry / Applied Order:
     \IfFileExists{experience.tex}{\input{experience}}{\input{sections/experience}}
-    \input{sections/education}
+    \IfFileExists{education.tex}{\input{education}}{\input{sections/education}}
     \IfFileExists{projects.tex}{\input{projects}}{\input{sections/projects}}
 }
 
 %-----------LANGUAGES-----------%
-\input{sections/languages}
+\IfFileExists{languages.tex}{\input{languages}}{\input{sections/languages}}
 
 %-----------CERTIFICATES-----------%
-\input{sections/certificates}
+\IfFileExists{certificates.tex}{\input{certificates}}{\input{sections/certificates}}
 
 %-----------VOLUNTEERING-----------%
 \IfFileExists{volunteering.tex}{\input{volunteering}}{\input{sections/volunteering}}
