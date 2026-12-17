@@ -1,93 +1,70 @@
-# Modular LaTeX CV & Job Application Workspace
+# Tailored CV generator
 
-A modular LaTeX workflow for maintaining one **Master CV** and generating company-tailored CVs and cover letters without duplicating `resume.tex`. Includes an AI Career Agent instruction set and JSON profile schema for automated, human-sounding tailoring.
+Instead of editing a LaTeX resume from scratch for every application, keep one master profile with all of your experience, projects, education, and skills. When you apply for a role, your AI assistant or the built-in web UI selects the matching parts of that profile and builds a tailored CV and cover letter PDF.
 
----
+## How to use it
 
-## Directory Structure
+Pick one column and follow the two steps:
+
+| Step | With an AI assistant | With the Web UI (`./edit_profile.sh`) |
+| :--- | :--- | :--- |
+| 1. Save your master profile (once) | Open this folder, paste your old CV, and ask to save your profile. | Fill in the Master Profile tab and click Save & Build Master CV PDF. |
+| 2. Tailor for a job (per application) | Paste a job description and ask for a tailored CV and cover letter for that company. | Use the Tailor CV for a Job tab, paste the job description, and click Build Tailored CV PDF (also prepares `cover_letter.tex`). |
+
+> **Note:** Only edit your master profile (`instructions/master_profile_data.json`) when your background changes, such as starting a new job, finishing a project, or fixing a detail. Leave it untouched for individual applications.
+
+## Where your files go
 
 ```text
 .
-├── cv/                                    # Master CV files
-│   ├── resume.tex                         # Master CV entry point (supports per-company overrides)
-│   ├── custom-commands.tex                # Styling & LaTeX macros
-│   └── sections/                          # Modular CV building blocks
-│       ├── heading.tex
-│       ├── summary.tex
-│       ├── skills.tex
-│       ├── experience.tex
-│       ├── education.tex
-│       ├── projects.tex
-│       ├── languages.tex
-│       ├── certificates.tex
-│       ├── volunteering.tex
-│       └── interests.tex
-│
-├── companies/                             # Company-specific applications (git-ignored)
-│   └── _template/                         # Starter template for new companies
-│       ├── cover_letter.tex
-│       └── summary.tex.example
-│
-├── instructions/                          # AI Career Agent rules & profile schema
-│   ├── cv_agent_instructions.md           # Style, ATS, and anti-AI-tell redaction rules
-│   └── master_profile_data.example.json   # Copy to master_profile_data.json (git-ignored)
-│
-├── new_company.sh                         # Initialize a new company application folder
-└── build.sh                               # Unified pdflatex build script
+├── edit_profile.sh                        # Launch the web UI (Master Profile + Tailor CV)
+├── instructions/
+│   └── master_profile_data.json           # Your saved master profile
+├── output/
+│   └── <Name>_CV.pdf                      # Base all-purpose Master CV PDF (not job-specific)
+└── companies/
+    └── <company>/
+        └── output/
+            ├── <Name>_CV_<Company>.pdf            # Final Tailored CV PDF
+            └── <Name>_Cover_Letter_<Company>.pdf  # Final Cover Letter PDF
 ```
 
----
+## Requirements
 
-## Prerequisites
+Building PDFs requires `pdflatex`. Check if your machine is ready:
 
-- `pdflatex` (TeX Live / MacTeX with `lato`, `titlesec`, `enumitem`, `hyperref`, `fontawesome5`, `fancyhdr`)
-- `pdfinfo` (`poppler-utils`) for page count verification
-
----
-
-## Quick Start
-
-### 1. Personalize Your Master CV & Profile
-1. Edit the files in `cv/sections/` with your own details.
-2. Copy the example profile schema and fill it in (git-ignored so your data stays local):
-   ```bash
-   cp instructions/master_profile_data.example.json instructions/master_profile_data.json
-   ```
-3. *(Optional)* Set your output PDF filename prefix:
-   ```bash
-   export APPLICANT_NAME="Alex_Rivera"
-   ```
-
-### 2. Initialize a New Company Application
 ```bash
-./new_company.sh Acme
+./build.sh check
 ```
-This creates `companies/acme/` from `companies/_template/`.
 
-### 3. Tailor Only What You Need
-- Edit `companies/acme/cover_letter.tex`.
-- **Optional CV overrides:** Drop any of `heading.tex`, `summary.tex`, `skills.tex`, `projects.tex`, `experience.tex`, or `volunteering.tex` into `companies/acme/`. Anything omitted falls back to `cv/sections/`.
-- **Research / Thesis section order:** Create an empty `companies/acme/layout_research.tex` to automatically place Education & Projects before Experience.
+<details>
+<summary>If pdflatex is missing, install it once</summary>
 
-### 4. Build PDFs
+- Ubuntu / Debian / WSL:
+  ```bash
+  sudo apt update && sudo apt install -y texlive-latex-recommended texlive-fonts-extra texlive-latex-extra poppler-utils
+  ```
+- macOS (Homebrew):
+  ```bash
+  brew install --cask mactex && brew install poppler
+  ```
+
+</details>
+
+<details>
+<summary>Advanced / Manual CLI</summary>
+
+- Your master profile lives in `instructions/master_profile_data.json` (git-ignored).
+- `scripts/sync_master.py` converts that JSON into `cv/sections/*.tex` automatically when `./build.sh` runs, so you never need to edit LaTeX files by hand.
+- Company folders in `companies/<company>/` only store what changes for that role (`tailored.json` or `.tex` section overrides plus `cover_letter.tex`). Unchanged sections fall back to your master profile.
+- For academic or thesis roles, add `"layout_research": true` to `tailored.json` (or create an empty `layout_research.tex`) to place education and projects before work experience.
+
 ```bash
-# Build master CV only
-./build.sh cv
-
-# Build a single company application (Cover Letter + Tailored or Master CV)
-./build.sh acme
-
-# Build master CV and all company applications
-./build.sh all
-
-# Clean temporary LaTeX auxiliary files
-./build.sh clean
+./build.sh cv              # Sync master data and build Master CV PDF
+./new_company.sh "Acme"    # Create a new company folder
+./build.sh acme            # Build CV and cover letter for Acme
+./build.sh all             # Build Master CV and all companies
+./build.sh clean           # Clean temporary build files
 ```
 
-Generated PDFs are placed in `companies/<company>/output/`.
-
----
-
-## Using with an AI Coding Assistant
-
-Point your AI assistant to `instructions/cv_agent_instructions.md` and `instructions/master_profile_data.json`, paste a job description, and ask it to initialize and tailor a new application in `companies/<company>/` and compile it with `./build.sh <company>`.
+</details>

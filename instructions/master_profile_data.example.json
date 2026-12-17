@@ -1,6 +1,7 @@
 {
     "personal_info": {
         "name": "<Your Full Name>",
+        "target_title": "<Your Current Role or Target Title | Specialization>",
         "email": "<your.email@example.com>",
         "phone": "<+00 000 0000000>",
         "location": [
@@ -8,20 +9,24 @@
         ],
         "linkedin": "linkedin.com/in/<yourhandle>",
         "github": "github.com/<yourhandle>",
-        "visa_status": "<Work Authorization / Visa Status>",
-        "availability": "<Availability, e.g., Full-time / Part-time / Thesis>"
+        "website": "",
+        "visa_status": "<Work Authorization / Visa Status (optional)>",
+        "availability": "<Availability, e.g., Full-time / Part-time / Immediate>"
     },
+    "summary": "<2-4 sentence baseline professional summary describing your background, years of experience, and core focus areas.>",
     "career_goals": [
         "<Target Role 1>",
         "<Target Role 2>"
     ],
     "education": [
         {
-            "degree": "<M.Sc. / B.Sc. Degree Name>",
-            "institution": "<University Name>",
+            "degree": "<Degree Name, e.g., M.Sc. / B.Sc. / B.A.>",
+            "institution": "<University or School Name>",
             "location": "<City, Country>",
-            "dates": "<Month Year - Month Year (Expected)>",
-            "focus": "<Focus Areas>",
+            "dates": "<Month Year -- Month Year (or Expected)>",
+            "focus": "<Focus Areas (optional)>",
+            "thesis": "<Thesis Title or Topic (optional)>",
+            "gpa_or_grade": "<Grade or GPA (optional)>",
             "coursework": [
                 "<Course 1>",
                 "<Course 2>",
@@ -32,30 +37,32 @@
     "experience": [
         {
             "title": "<Job Title>",
-            "company": "<Company Name>",
+            "company": "<Company or Organization Name>",
             "sector": "<Industry Sector>",
             "location": "<City, Country>",
-            "dates": "<Month Year - Month Year>",
+            "dates": "<Month Year -- Month Year (or Present)>",
             "responsibilities": [
-                "<Achievement or system built with tools and measurable outcome>",
-                "<Engineering, data, or evaluation improvement>"
+                "<What you built, managed, or delivered, with tools/methods and measurable outcome>",
+                "<Process, quality, performance, or evaluation improvement>"
             ]
         }
     ],
     "projects": [
         {
             "name": "<Project Title>",
+            "context_or_date": "<Year, Grade, or Context>",
+            "url": "<github.com/... or project link (optional)>",
             "tech_stack": ["<Tool 1>", "<Tool 2>", "<Tool 3>"],
             "description": [
-                "<What you built, how you tested/evaluated it, and the result>"
+                "<What you built or researched, how you tested/evaluated it, and the result>"
             ]
         }
     ],
     "skills": {
-        "programming": ["<Language 1>", "<Language 2>"],
-        "frameworks": ["<Framework 1>", "<Framework 2>"],
-        "infrastructure": ["<Cloud / DevOps Tool 1>", "<Tool 2>"],
-        "databases": ["<Database 1>", "<Database 2>"]
+        "languages_and_tools": ["<Skill or Language 1>", "<Skill or Language 2>"],
+        "frameworks_and_methods": ["<Framework or Method 1>", "<Framework or Method 2>"],
+        "infrastructure_and_platforms": ["<Cloud, OS, or Platform 1>", "<Tool 2>"],
+        "data_and_domains": ["<Database, Domain, or Analytics Skill 1>", "<Skill 2>"]
     },
     "languages": [
         {"language": "<Language 1>", "level": "<Native / C1 / B2>"},
@@ -67,5 +74,18 @@
             "issuer": "<Issuing Organization>",
             "date": "<MM.YYYY>"
         }
+    ],
+    "volunteering": [
+        {
+            "role_or_organization": "<Role or Organization Name>",
+            "location": "<City, Country>",
+            "dates": "<Year or Month Year -- Month Year>",
+            "description": "<Brief description of your contribution>"
+        }
+    ],
+    "interests": [
+        "<Interest 1>",
+        "<Interest 2>",
+        "<Interest 3>"
     ]
 }
