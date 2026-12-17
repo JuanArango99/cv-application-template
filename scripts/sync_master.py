@@ -470,11 +470,16 @@ def sync_from_json(json_path: Path, sections_dir: Path) -> list[Path]:
     return written
 
 
-def sync_company_overrides(comp_dir: Path, master_json: Path = DEFAULT_JSON) -> list[Path]:
+def sync_company_overrides(
+    comp_dir: Path, out_dir: Path | None = None, master_json: Path = DEFAULT_JSON
+) -> list[Path]:
     """Generate only the tailored .tex overrides specified in <comp_dir>/tailored.json."""
     tailored_path = comp_dir / "tailored.json"
     if not tailored_path.is_file():
         return []
+
+    target_dir = out_dir or comp_dir
+    target_dir.mkdir(parents=True, exist_ok=True)
 
     with tailored_path.open("r", encoding="utf-8") as f:
         tailored = json.load(f)
@@ -490,20 +495,20 @@ def sync_company_overrides(comp_dir: Path, master_json: Path = DEFAULT_JSON) -> 
         merged_info.update(tailored.get("personal_info") or {})
         if "target_title" in tailored:
             merged_info["target_title"] = tailored["target_title"]
-        heading_target = comp_dir / "heading.tex"
+        heading_target = target_dir / "heading.tex"
         heading_target.write_text(render_heading({"personal_info": merged_info}), encoding="utf-8")
         written.append(heading_target)
 
     for json_key, filename, fn in SECTION_RENDERERS:
         if json_key == "personal_info" or json_key not in tailored:
             continue
-        target = comp_dir / filename
+        target = target_dir / filename
         target.write_text(fn(tailored), encoding="utf-8")
         written.append(target)
 
     if "layout_research" in tailored or "layout" in tailored:
         is_research = bool(tailored.get("layout_research")) or tailored.get("layout") == "research"
-        marker = comp_dir / "layout_research.tex"
+        marker = target_dir / "layout_research.tex"
         if is_research:
             marker.touch()
             written.append(marker)
@@ -516,7 +521,10 @@ def sync_company_overrides(comp_dir: Path, master_json: Path = DEFAULT_JSON) -> 
 def main() -> int:
     if len(sys.argv) >= 3 and sys.argv[1] == "--company":
         comp_dir = Path(sys.argv[2]).resolve()
-        written = sync_company_overrides(comp_dir)
+        out_dir = None
+        if len(sys.argv) >= 5 and sys.argv[3] == "--out-dir":
+            out_dir = Path(sys.argv[4]).resolve()
+        written = sync_company_overrides(comp_dir, out_dir=out_dir)
         print(f"==> Synced {len(written)} tailored override(s) in '{comp_dir.name}' from tailored.json.")
         return 0
 

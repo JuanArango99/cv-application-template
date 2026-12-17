@@ -174,22 +174,6 @@ has_company_overrides() {
     return 1
 }
 
-sync_company_sections() {
-    local comp_dir="$1"
-    local tailored_json="$comp_dir/tailored.json"
-    local sync_marker="$comp_dir/.synced_from_json"
-    local master_json="instructions/master_profile_data.json"
-
-    if [ ! -f "$tailored_json" ] || ! command -v python3 >/dev/null 2>&1; then
-        return 0
-    fi
-
-    if [ ! -f "$sync_marker" ] || [ "$tailored_json" -nt "$sync_marker" ] || { [ -f "$master_json" ] && [ "$master_json" -nt "$sync_marker" ]; }; then
-        python3 scripts/sync_master.py --company "$comp_dir"
-        touch "$sync_marker"
-    fi
-}
-
 sync_master_sections() {
     local force="${1:-0}"
     local profile_json="instructions/master_profile_data.json"
@@ -239,7 +223,6 @@ build_cv() {
     run_pdflatex "cv" "$temp_build_dir" "resume.tex" ""
 
     cp -f "$temp_build_dir/resume.pdf" "output/${APPLICANT_NAME}_CV.pdf"
-    cp -f "$temp_build_dir/resume.pdf" "${APPLICANT_NAME}_CV.pdf"
     rm -rf "$temp_build_dir"
     rm -rf cv/output
 
@@ -255,7 +238,6 @@ build_company() {
     check_prereqs
     sync_master_sections 0
     local comp_dir="$1"
-    sync_company_sections "$comp_dir"
     local comp_key
     comp_key="$(basename "$comp_dir")"
     local comp_name
@@ -275,6 +257,10 @@ build_company() {
     local temp_build_dir
     temp_build_dir=$(mktemp -d "/tmp/cv_build_${comp_key}_XXXXXX")
 
+    if [ -f "$comp_dir/tailored.json" ] && command -v python3 >/dev/null 2>&1; then
+        python3 scripts/sync_master.py --company "$comp_dir" --out-dir "$temp_build_dir"
+    fi
+
     # 1. Compile Cover Letter
     local cl_target="$out_dir/${APPLICANT_NAME}_Cover_Letter_${comp_name}.pdf"
     if [ -f "$comp_dir/cover_letter.tex" ]; then
@@ -293,8 +279,9 @@ build_company() {
         echo "==> Compiling $comp_name Tailored CV (custom sections detected)..."
         local resume_src="../../cv/resume.tex"
         [ -f "$comp_dir/resume.tex" ] && resume_src="resume.tex"
-        run_pdflatex "$comp_dir" "$temp_build_dir" "$resume_src" ".:../../cv:../../cv/sections:"
-        run_pdflatex "$comp_dir" "$temp_build_dir" "$resume_src" ".:../../cv:../../cv/sections:"
+        local tex_path=".:$temp_build_dir:../../cv:../../cv/sections:"
+        run_pdflatex "$comp_dir" "$temp_build_dir" "$resume_src" "$tex_path"
+        run_pdflatex "$comp_dir" "$temp_build_dir" "$resume_src" "$tex_path"
         if [ -f "$temp_build_dir/resume.pdf" ]; then
             cp -f "$temp_build_dir/resume.pdf" "$cv_target"
         fi
