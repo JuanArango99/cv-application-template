@@ -264,10 +264,14 @@ build_company() {
     # 1. Compile Cover Letter
     local cl_target="$out_dir/${APPLICANT_NAME}_Cover_Letter_${comp_name}.pdf"
     if [ -f "$comp_dir/cover_letter.tex" ]; then
-        echo "==> Compiling $comp_name Cover Letter..."
-        run_pdflatex "$comp_dir" "$temp_build_dir" "cover_letter.tex" ""
-        if [ -f "$temp_build_dir/cover_letter.pdf" ]; then
-            cp -f "$temp_build_dir/cover_letter.pdf" "$cl_target"
+        if grep -q "<Paragraph 1:" "$comp_dir/cover_letter.tex"; then
+            echo "==> Skipping $comp_name Cover Letter (cover_letter.tex still contains template placeholders)."
+        else
+            echo "==> Compiling $comp_name Cover Letter..."
+            run_pdflatex "$comp_dir" "$temp_build_dir" "cover_letter.tex" ""
+            if [ -f "$temp_build_dir/cover_letter.pdf" ]; then
+                cp -f "$temp_build_dir/cover_letter.pdf" "$cl_target"
+            fi
         fi
     else
         echo "Warning: No cover_letter.tex found in $comp_dir"

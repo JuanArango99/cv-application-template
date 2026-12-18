@@ -628,25 +628,62 @@ function switchTab(tab) {
   if (!isMaster) initTailorFromMaster();
 }
 
-let tailorState = { expChecks: [], projChecks: [], skills: {}, expScores: [], projScores: [] };
+let tailorState = { initialized: false, expChecks: [], projChecks: [], skills: {}, expScores: [], projScores: [] };
 
-function initTailorFromMaster() {
+function initTailorFromMaster(forceReset = false) {
   collectPayload();
-  if (!document.getElementById("t_title").value) {
+  const exps = state.experience || [];
+  const projs = state.projects || [];
+  const masterSkills = state.skills || {};
+
+  if (forceReset || !tailorState.initialized) {
     document.getElementById("t_title").value = (state.personal_info || {}).target_title || "";
-  }
-  if (!document.getElementById("t_summary").value) {
     document.getElementById("t_summary").value = state.summary || "";
+    tailorState.expChecks = exps.map(e => ({
+      on: true,
+      bullets: (e.responsibilities || []).map(() => true),
+    }));
+    tailorState.projChecks = projs.map(() => true);
+    tailorState.skills = Object.fromEntries(
+      Object.entries(masterSkills).map(([k, v]) => [k, { on: true, text: (v || []).join(", ") }])
+    );
+    tailorState.expScores = [];
+    tailorState.projScores = [];
+    tailorState.initialized = true;
+  } else {
+    if (!document.getElementById("t_title").value) {
+      document.getElementById("t_title").value = (state.personal_info || {}).target_title || "";
+    }
+    if (!document.getElementById("t_summary").value) {
+      document.getElementById("t_summary").value = state.summary || "";
+    }
+    tailorState.expChecks = exps.map((e, i) => {
+      const prev = tailorState.expChecks[i];
+      const bullets = (e.responsibilities || []).map((_, bi) =>
+        prev && prev.bullets && bi < prev.bullets.length ? prev.bullets[bi] : true
+      );
+      return { on: prev ? prev.on : true, bullets };
+    });
+    tailorState.projChecks = projs.map((_, i) =>
+      i < tailorState.projChecks.length ? tailorState.projChecks[i] : true
+    );
+    const nextSkills = {};
+    Object.entries(masterSkills).forEach(([k, v]) => {
+      nextSkills[k] = tailorState.skills[k] || { on: true, text: (v || []).join(", ") };
+    });
+    tailorState.skills = nextSkills;
   }
-  tailorState.expChecks = (state.experience || []).map(e => ({
-    on: true,
-    bullets: (e.responsibilities || []).map(() => true),
-  }));
-  tailorState.projChecks = (state.projects || []).map(() => true);
-  tailorState.skills = Object.fromEntries(
-    Object.entries(state.skills || {}).map(([k, v]) => [k, { on: true, text: (v || []).join(", ") }])
-  );
   renderTailorLists();
+}
+
+function toggleTailorSkill(idx, checked) {
+  const key = Object.keys(tailorState.skills || {})[idx];
+  if (key !== undefined) tailorState.skills[key].on = checked;
+}
+
+function updateTailorSkillText(idx, value) {
+  const key = Object.keys(tailorState.skills || {})[idx];
+  if (key !== undefined) tailorState.skills[key].text = value;
 }
 
 function jdTokens(text) {
@@ -720,13 +757,13 @@ function renderTailorLists() {
   }).join("") : "<p class='hint'>No projects in your Master Profile yet.</p>";
 
   const skillEntries = Object.entries(tailorState.skills || {});
-  document.getElementById("t_skill_list").innerHTML = skillEntries.length ? skillEntries.map(([cat, obj]) => `
+  document.getElementById("t_skill_list").innerHTML = skillEntries.length ? skillEntries.map(([cat, obj], i) => `
     <div class="subcard">
       <label class="check-row">
-        <input type="checkbox" ${obj.on ? "checked" : ""} onchange="tailorState.skills[${JSON.stringify(cat)}].on=this.checked">
+        <input type="checkbox" ${obj.on ? "checked" : ""} onchange="toggleTailorSkill(${i}, this.checked)">
         <strong>${esc(cat)}</strong>
       </label>
-      <input value="${esc(obj.text)}" oninput="tailorState.skills[${JSON.stringify(cat)}].text=this.value">
+      <input value="${esc(obj.text)}" oninput="updateTailorSkillText(${i}, this.value)">
     </div>`).join("") : "<p class='hint'>No skills in your Master Profile yet.</p>";
 }
 
