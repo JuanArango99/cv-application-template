@@ -2,6 +2,14 @@
 
 Instead of editing a LaTeX resume from scratch for every application, keep one master profile with all of your experience, projects, education, and skills. When you apply for a role, your AI assistant or the built-in web UI selects the matching parts of that profile and builds a tailored CV and cover letter PDF.
 
+## Preview
+
+| Tailored CV | Cover Letter |
+| :---: | :---: |
+| <img src="assets/cv-preview.png" alt="Sample tailored CV" width="400" /> | <img src="assets/cover-letter-preview.png" alt="Sample cover letter" width="400" /> |
+
+*(Sample preview; generated cover letters can be longer, typically 4 to 5 paragraphs filling up to a full page.)*
+
 ## How to use it
 
 Pick one column and follow the two steps:
